@@ -50,7 +50,7 @@ Yrityksen perustiedot (osoite, koordinaatit, puhelin, somelinkit) ovat `tools/se
 
 Kieliversiot: suomi on osoitteessa `/` ja englanti osoitteessa `/?lang=en` (hreflang-merkinnät `index.html`:n alussa). Kieli valitaan osoitteen tai käyttäjän oman valinnan mukaan, ei selaimen kielestä, jotta Google näkee kummankin version omassa osoitteessaan.
 
-Muut tiedostot: `robots.txt`, `404.html` (näkyy myös vanhoille Wix-osoitteille), `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest`, `assets/img/og.jpg` (jakokuva 1200x630).
+Muut tiedostot: `robots.txt`, `404.html` (näkyy myös vanhoille Wix-osoitteille), `favicon.ico`, `apple-touch-icon.png`, `assets/img/logo.svg` (kotkalogo vektorina), `site.webmanifest`, `assets/img/og.jpg` (jakokuva 1200x630).
 
 ## Julkaisu
 
