@@ -1,0 +1,5 @@
+# Kaikki hakukoneet ja tekoälyhaut saavat lukea sivuston.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.levinkuningaskotka.com/sitemap.xml

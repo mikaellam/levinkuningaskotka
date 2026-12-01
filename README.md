@@ -38,6 +38,20 @@ Kuvat puuttuvat vielä. Siihen asti kuvapaikoissa näkyy tyylitelty tausta. Lis�
 - Kartan merkin koordinaatit `index.html`:ssä (haku "TARKISTA")
 - Etäisyydet sijaintiosiossa
 
+## Hakukoneet ja tekoälyhaut (SEO/GEO)
+
+**Kun muutat `huoneistot.js`:ää, aja `node tools/seo.mjs`.** Se päivittää huoneistotiedot kohtiin, jotka hakukoneet ja tekoälyt lukevat ilman JavaScriptiä:
+
+- `index.html`: rakenteinen data (JSON-LD, schema.org `LodgingBusiness` + `Apartment`) ja `<noscript>`-huoneistolista
+- `llms.txt`: tiivis englanninkielinen kuvaus tekoälyhakuja varten
+- `sitemap.xml`: päivämäärä
+
+Yrityksen perustiedot (osoite, koordinaatit, puhelin, somelinkit) ovat `tools/seo.mjs`:n alussa.
+
+Kieliversiot: suomi on osoitteessa `/` ja englanti osoitteessa `/?lang=en` (hreflang-merkinnät `index.html`:n alussa). Kieli valitaan osoitteen tai käyttäjän oman valinnan mukaan, ei selaimen kielestä, jotta Google näkee kummankin version omassa osoitteessaan.
+
+Muut tiedostot: `robots.txt`, `404.html` (näkyy myös vanhoille Wix-osoitteille), `favicon.ico`, `apple-touch-icon.png`, `site.webmanifest`, `assets/img/og.jpg` (jakokuva 1200x630).
+
 ## Julkaisu
 
 Toimii sellaisenaan GitHub Pagesissa, Netlifyssä tai missä tahansa staattisessa hostingissa.
