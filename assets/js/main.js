@@ -49,10 +49,21 @@
     });
   }
 
+  // Osoite ja canonical seuraavat kieltä: suomi = /, englanti = /?lang=en
+  function syncLangUrl() {
+    var params = location.search.replace(/^\?/, "").split("&").filter(function (p) { return p && !/^lang=/.test(p); });
+    if (lang === "en") params.unshift("lang=en");
+    var search = params.length ? "?" + params.join("&") : "";
+    try { history.replaceState(null, "", location.pathname + search + location.hash); } catch (e) {}
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.href = "https://www.levinkuningaskotka.com/" + (lang === "en" ? "?lang=en" : "");
+  }
+
   function setLang(next) {
     lang = next;
     root.lang = next;
     try { localStorage.setItem("kotka-lang", next); } catch (e) {}
+    syncLangUrl();
     applyStaticTexts();
     langListeners.forEach(function (fn) { fn(); });
   }
@@ -69,6 +80,7 @@
   document.querySelectorAll(".lang__opt").forEach(function (b) {
     b.addEventListener("click", function () { if (b.dataset.lang !== lang) setLang(b.dataset.lang); });
   });
+  if (lang === "en") syncLangUrl(); // aiempi EN-valinta näkyy myös osoitteessa
   applyStaticTexts();
 
   /* ---------- Vuodenaika ---------- */
