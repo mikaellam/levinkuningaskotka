@@ -14,17 +14,17 @@ Levin Kuningaskotka (Finnish: "Lomahuoneistot Levin keskustassa, noin 100 metrin
 
 ## Apartments
 
-- **E1** (up to 8 guests, 87 m², building E). A two-storey apartment with a street-level entrance. Connects to E2 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to E2. Booking: https://book.hosta.fi/listings/478349?city=Levi&numberOfGuests=1
-- **E2** (up to 8 guests, 87 m², building E). A two-storey apartment with a street-level entrance. Connects to E1 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to E1. Booking: https://book.hosta.fi/listings/478364?city=Levi&numberOfGuests=1
-- **E6** (up to 8 guests, 72 m², building E). Four separate bedrooms, with the entrance on the second floor. Features: 4 bedrooms, Entrance on 2nd floor. Booking: https://book.hosta.fi/listings/478807?city=Levi&numberOfGuests=1
-- **D1** (up to 8 guests, 87 m², building D). A two-storey apartment with a street-level entrance. Connects to D2 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to D2. Booking: https://book.hosta.fi/listings/383888?city=Levi&numberOfGuests=1
-- **D2** (up to 8 guests, 87 m², building D). A two-storey apartment with a street-level entrance. Connects to D1 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to D1. Booking: https://book.hosta.fi/listings/383918?city=Levi&numberOfGuests=1
-- **B1** (up to 8 guests, 88 m², building B). Features: Sauna with slope view.
-- **B3** (up to 8 guests, 88 m², building B). Features: Sauna with slope view.
-- **B5** (up to 7 guests, 75 m², building B). A spacious second-floor apartment with its entrance at the back of the building. Features: Sauna with slope view, 2nd floor.
-- **B6** (up to 8 guests, 80 m², building B). Bedrooms upstairs and a sauna window looking straight onto the front slopes. Features: Sauna with slope view, Well-equipped kitchen.
-- **E1 + E2 combined** (up to 16 guests). Two apartments joined by an adjoining door. Booking: https://book.hosta.fi/listings/478470?city=Levi&numberOfGuests=1
-- **D1 + D2 combined** (up to 16 guests). Two apartments joined by an adjoining door. Booking: https://book.hosta.fi/listings/384918?city=Levi&numberOfGuests=1
+- **Kuura E1** (up to 8 guests, 87 m², building E). A two-storey apartment with a street-level entrance. Connects to E2 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to E2. Booking: https://book.hosta.fi/listings/478349?city=Levi&numberOfGuests=1
+- **Kuura E2** (up to 8 guests, 87 m², building E). A two-storey apartment with a street-level entrance. Connects to E1 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to E1. Booking: https://book.hosta.fi/listings/478364?city=Levi&numberOfGuests=1
+- **Kuura E6** (up to 8 guests, 72 m², building E). Four separate bedrooms, with the entrance on the second floor. Features: 4 bedrooms, Entrance on 2nd floor. Booking: https://book.hosta.fi/listings/478807?city=Levi&numberOfGuests=1
+- **Kaamos D1** (up to 8 guests, 87 m², building D). A two-storey apartment with a street-level entrance. Connects to D2 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to D2. Booking: https://book.hosta.fi/listings/383888?city=Levi&numberOfGuests=1
+- **Kaamos D2** (up to 8 guests, 87 m², building D). A two-storey apartment with a street-level entrance. Connects to D1 through an adjoining door, so a group of 16 can stay under one roof. Features: Two storeys, 3 rooms + alcove, 2 toilets, Connects to D1. Booking: https://book.hosta.fi/listings/383918?city=Levi&numberOfGuests=1
+- **Tykky B1** (up to 8 guests, 88 m², building B). Features: Sauna with slope view.
+- **Tykky B3** (up to 8 guests, 88 m², building B). Features: Sauna with slope view.
+- **Tykky B5** (up to 7 guests, 75 m², building B). A spacious second-floor apartment with its entrance at the back of the building. Features: Sauna with slope view, 2nd floor.
+- **Tykky B6** (up to 8 guests, 80 m², building B). Bedrooms upstairs and a sauna window looking straight onto the front slopes. Features: Sauna with slope view, Well-equipped kitchen.
+- **Kuura E1 + Kuura E2 combined** (up to 16 guests). Two apartments joined by an adjoining door. Booking: https://book.hosta.fi/listings/478470?city=Levi&numberOfGuests=1
+- **Kaamos D1 + Kaamos D2 combined** (up to 16 guests). Two apartments joined by an adjoining door. Booking: https://book.hosta.fi/listings/384918?city=Levi&numberOfGuests=1
 
 ## Amenities
 

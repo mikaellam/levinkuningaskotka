@@ -42,6 +42,9 @@ const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets/js/huoneistot.js"), "utf8"), sandbox);
 const huoneistot = sandbox.window.KOTKA_HUONEISTOT || [];
 const yhdistelmat = (sandbox.window.KOTKA_YHDISTELMAT || []).filter((y) => y.varaus);
+const talot = sandbox.window.KOTKA_TALOT || {};
+const taloOf = Object.fromEntries(huoneistot.map((a) => [a.nimi, a.talo]));
+const nimi = (code) => (talot[taloOf[code]] ? `${talot[taloOf[code]]} ${code}` : code);
 
 const kuvaUrl = (p) => (p && fs.existsSync(path.join(ROOT, p)) ? SITE + p : null);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -51,8 +54,8 @@ const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v === null || v ===
 const apartment = (a) => clean({
   "@type": "Apartment",
   "@id": SITE + "#" + a.nimi.toLowerCase(),
-  name: `Apartment ${a.nimi}, ${YRITYS.nimi}`,
-  description: a.kuvaus_en || `Holiday apartment ${a.nimi} in building ${a.talo}, Levi centre.`,
+  name: `${nimi(a.nimi)}, ${YRITYS.nimi}`,
+  description: a.kuvaus_en || `Holiday apartment ${nimi(a.nimi)} in building ${a.talo}, Levi centre.`,
   image: kuvaUrl(a.kuva),
   occupancy: a.hlo ? { "@type": "QuantitativeValue", maxValue: a.hlo } : null,
   floorSize: a.m2 ? { "@type": "QuantitativeValue", value: a.m2, unitCode: "MTK" } : null,
@@ -109,11 +112,11 @@ const noscript = [
   ...huoneistot.map((a) => {
     const tiedot = [a.hlo && `${a.hlo} hlö`, a.m2 && `${a.m2} m²`, `${a.talo}-talo`].filter(Boolean).join(", ");
     const kuvaus = [a.kuvaus, (a.ominaisuudet || []).length && `Ominaisuudet: ${a.ominaisuudet.join(", ")}.`].filter(Boolean).join(" ");
-    const linkki = a.varaus ? ` <a href="${esc(a.varaus)}">Varaa ${esc(a.nimi)}</a>` : "";
-    return `              <li><strong>Huoneisto ${esc(a.nimi)}</strong> (${esc(tiedot)}). ${esc(kuvaus)}${linkki}</li>`;
+    const linkki = a.varaus ? ` <a href="${esc(a.varaus)}">Varaa ${esc(nimi(a.nimi))}</a>` : "";
+    return `              <li><strong>${esc(nimi(a.nimi))}</strong> (${esc(tiedot)}). ${esc(kuvaus)}${linkki}</li>`;
   }),
   ...yhdistelmat.map((y) =>
-    `              <li><strong>${esc(y.nimet.join(" + "))}</strong> yhdessä (${y.hlo} hlö), väliovella yhdistetyt huoneistot. <a href="${esc(y.varaus)}">Varaa yhdessä</a></li>`),
+    `              <li><strong>${esc(y.nimet.map(nimi).join(" + "))}</strong> yhdessä (${y.hlo} hlö), väliovella yhdistetyt huoneistot. <a href="${esc(y.varaus)}">Varaa yhdessä</a></li>`),
   "            </ul>",
   "          </noscript>"
 ].join("\n");
@@ -135,7 +138,7 @@ fs.writeFileSync(indexPath, html);
 const rivi = (a) => {
   const tiedot = [a.hlo && `up to ${a.hlo} guests`, a.m2 && `${a.m2} m²`, `building ${a.talo}`].filter(Boolean).join(", ");
   const kuvaus = [a.kuvaus_en, (a.ominaisuudet_en || []).length && `Features: ${a.ominaisuudet_en.join(", ")}.`].filter(Boolean).join(" ");
-  return `- **${a.nimi}** (${tiedot}). ${kuvaus}${a.varaus ? ` Booking: ${a.varaus}` : ""}`;
+  return `- **${nimi(a.nimi)}** (${tiedot}). ${kuvaus}${a.varaus ? ` Booking: ${a.varaus}` : ""}`;
 };
 const llms = `# ${YRITYS.nimi}
 
@@ -154,7 +157,7 @@ ${YRITYS.nimi} (Finnish: "${YRITYS.kuvaus_fi}") rents ${huoneistot.length} holid
 ## Apartments
 
 ${huoneistot.map(rivi).join("\n")}
-${yhdistelmat.map((y) => `- **${y.nimet.join(" + ")} combined** (up to ${y.hlo} guests). Two apartments joined by an adjoining door. Booking: ${y.varaus}`).join("\n")}
+${yhdistelmat.map((y) => `- **${y.nimet.map(nimi).join(" + ")} combined** (up to ${y.hlo} guests). Two apartments joined by an adjoining door. Booking: ${y.varaus}`).join("\n")}
 
 ## Amenities
 

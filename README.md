@@ -13,7 +13,7 @@ python3 -m http.server 8000
 
 | Mitä | Missä |
 |---|---|
-| Huoneistot, henkilömäärät, kuvaukset, **varauslinkit** | `assets/js/huoneistot.js` |
+| Huoneistot, henkilömäärät, kuvaukset, **varauslinkit**, talojen nimet (Kuura, Kaamos, Tykky) | `assets/js/huoneistot.js` |
 | Sivun tekstit suomeksi ja englanniksi | `assets/js/i18n.js` |
 | Rakenne, yhteystiedot | `index.html` |
 | Värit ja tyylit | `assets/css/style.css` (tokenit tiedoston alussa) |

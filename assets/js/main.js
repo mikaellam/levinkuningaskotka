@@ -144,6 +144,14 @@
 
   /* ---------- Huoneistot ---------- */
   var apartments = window.KOTKA_HUONEISTOT || [];
+  // Näyttönimi talon nimellä, esim. "E1" -> "Kuura E1" (huoneistot.js: KOTKA_TALOT)
+  var houseNames = window.KOTKA_TALOT || {};
+  var houseOf = {};
+  apartments.forEach(function (a) { houseOf[a.nimi] = a.talo; });
+  function fullName(code) {
+    var h = houseNames[houseOf[code]];
+    return h ? h + " " + code : code;
+  }
   var email = window.KOTKA_SAHKOPOSTI || "levinkuningaskotka@gmail.com";
   var grid = document.getElementById("aptGrid");
 
@@ -188,10 +196,10 @@
       var bookLabel = bookLabelFor(link);
       var cta = link
         ? '<a class="btn btn--primary" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(bookLabel) + ' <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>'
-        : '<a class="btn btn--ghost" href="' + mailto(t("apt.subject", { x: a.nimi })) + '">' + esc(t("apt.ask")) + "</a>";
+        : '<a class="btn btn--ghost" href="' + mailto(t("apt.subject", { x: fullName(a.nimi) })) + '">' + esc(t("apt.ask")) + "</a>";
       // Lisälinkki yhdistelmän varaussivulle, esim. "Varaa yhdessä E2:n kanssa (16 hlö)"
       cta += combosFor(a.nimi).map(function (c) {
-        var others = c.nimet.filter(function (x) { return x !== a.nimi; }).join(" + ");
+        var others = c.nimet.filter(function (x) { return x !== a.nimi; }).map(fullName).join(" + ");
         return '<a class="apt__combo" href="' + esc(c.varaus) + '" target="_blank" rel="noopener">' +
           '<i class="ph ph-door-open" aria-hidden="true"></i><span>' + esc(t("apt.bookWith", { x: others, n: c.hlo })) + "</span>" +
           '<i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>';
@@ -199,11 +207,11 @@
       return (
         '<article class="apt" data-name="' + esc(a.nimi) + '">' +
           '<div class="frame">' +
-            (a.kuva ? '<img src="' + esc(a.kuva) + '" alt="' + esc(t("apt.alt", { x: a.nimi })) + '" loading="lazy" width="1200" height="800">' : "") +
+            (a.kuva ? '<img src="' + esc(a.kuva) + '" alt="' + esc(t("apt.alt", { x: fullName(a.nimi) })) + '" loading="lazy" width="1200" height="800">' : "") +
             '<i class="ph ph-bed frame__icon" aria-hidden="true"></i>' +
           "</div>" +
           '<div class="apt__body">' +
-            '<div class="apt__head"><div><h3 class="apt__name">' + esc(a.nimi) + "</h3>" +
+            '<div class="apt__head"><div><h3 class="apt__name">' + esc(fullName(a.nimi)) + "</h3>" +
               (a.talo ? '<p class="apt__building">' + esc(t("apt.building", { x: a.talo })) + "</p>" : "") +
             '</div><div class="apt__facts">' + facts.join("") + "</div></div>" +
             (desc ? '<p class="apt__desc">' + esc(desc) + "</p>" : "") +
@@ -280,7 +288,7 @@
     var names = combo.picks.map(function (a) { return a.nimi; });
     cards.forEach(function (c) { if (names.indexOf(c.dataset.name) !== -1) c.classList.add("is-match"); });
 
-    var chips = '<ul class="sizer__chips">' + names.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    var chips = '<ul class="sizer__chips">' + names.map(function (x) { return "<li>" + esc(fullName(x)) + "</li>"; }).join("") + "</ul>";
     var lead = combo.picks.length === 1
       ? "<p>" + t("sizer.one", { n: combo.beds }) + "</p>"
       : "<p>" + t("sizer.many", { x: combo.picks.length, n: combo.beds }) + "</p>";
@@ -296,11 +304,11 @@
     var ask;
     if (bookLink) {
       ask = '<a class="btn btn--primary btn--sm sizer__book" href="' + esc(bookLink) + '" target="_blank" rel="noopener">' +
-        esc(combo.picks.length > 1 ? t("sizer.bookCombo", { x: names.join(" + ") }) : bookLabelFor(bookLink)) +
+        esc(combo.picks.length > 1 ? t("sizer.bookCombo", { x: names.map(fullName).join(" + ") }) : bookLabelFor(bookLink)) +
         ' <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>';
     } else {
       ask = combo.picks.length > 1
-        ? contactLink(t("sizer.subjectCombo", { x: names.join(" + "), n: n }), t("sizer.askCombo"))
+        ? contactLink(t("sizer.subjectCombo", { x: names.map(fullName).join(" + "), n: n }), t("sizer.askCombo"))
         : "";
     }
     result.innerHTML = lead + chips + ask;

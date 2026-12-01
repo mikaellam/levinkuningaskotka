@@ -3,7 +3,7 @@
  * Muokkaa tätä listaa: kaikki sivun huoneistokortit ja ryhmäkokolaskuri lukevat tiedot täältä.
  *
  *   nimi             Huoneiston tunnus, esim. "B6"
- *   talo             Talon kirjain (B, E tai D)
+ *   talo             Talon kirjain (B, E tai D). Talon nimi (Kuura, Kaamos, Tykky) tulee KOTKA_TALOT-listasta.
  *   hlo              Vuodepaikkojen määrä (null = ei vielä tiedossa, jolloin huoneisto jää pois laskurista)
  *   m2               Pinta-ala neliöinä (null = ei näytetä)
  *   kuvaus           Lyhyt kuvaus suomeksi (max ~20 sanaa)
@@ -140,6 +140,9 @@ window.KOTKA_YHDISTELMAT = [
   { nimet: ["E1", "E2"], hlo: 16, varaus: "https://book.hosta.fi/listings/478470?city=Levi&numberOfGuests=1" },
   { nimet: ["D1", "D2"], hlo: 16, varaus: "https://book.hosta.fi/listings/384918?city=Levi&numberOfGuests=1" }
 ];
+
+// Talojen nimet. Näkyvät huoneiston tunnuksen edessä, esim. "Kuura E1".
+window.KOTKA_TALOT = { E: "Kuura", D: "Kaamos", B: "Tykky" };
 
 // Ryhmäkokolaskurin ehdotusjärjestys: ensin E-talo, sitten D-talo, viimeisenä B-talo.
 window.KOTKA_TALOJARJESTYS = ["E", "D", "B"];
