@@ -421,7 +421,7 @@ p { margin: 0; }
 .contact__inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .contact__title { font-size: clamp(2.8rem, 1.6rem + 5vw, 6.25rem); line-height: 1; letter-spacing: -0.02em; font-weight: 500; max-width: 12ch; }
 .contact__lede { margin-top: 24px; color: var(--muted); max-width: 48ch; font-size: 1.1rem; }
-.contact__links { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+.contact__links { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 520px; }
 .contact__link {
   display: flex; align-items: center; gap: 14px;
   padding: 24px 26px; border-radius: var(--radius);

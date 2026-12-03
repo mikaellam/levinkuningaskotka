@@ -27,8 +27,6 @@ const YRITYS = {
   maa: "FI",
   lat: 67.805583, // TARKISTA sama kuin index.html:n kartassa
   lon: 24.809854,
-  puhelin: "+358442539874",
-  puhelinNakyva: "+358 44 253 9874",
   sahkoposti: "levinkuningaskotka@gmail.com",
   // Lisää tähän muut viralliset profiilit (Facebook, Instagram, Google-yritysprofiili ...), kun niitä on.
   profiilit: [],
@@ -83,7 +81,6 @@ const jsonld = {
       slogan: "Holiday apartments - right where you want to be",
       image: [SITE + "assets/img/og.jpg", kuvaUrl("assets/img/hero.jpg"), kuvaUrl("assets/img/sauna.jpg")].filter(Boolean),
       logo: SITE + "assets/img/icon-512.png",
-      telephone: YRITYS.puhelin,
       email: YRITYS.sahkoposti,
       address: {
         "@type": "PostalAddress",
@@ -166,7 +163,6 @@ ${YRITYS.mukavuudet_en.map((m) => `- ${m}`).join("\n")}
 ## Contact
 
 - Email: ${YRITYS.sahkoposti}
-- Phone: ${YRITYS.puhelinNakyva}
 - Website (Finnish): ${SITE}
 - Website (English): ${SITE}?lang=en
 `;

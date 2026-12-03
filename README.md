@@ -46,7 +46,7 @@ Kuvat puuttuvat vielä. Siihen asti kuvapaikoissa näkyy tyylitelty tausta. Lis�
 - `llms.txt`: tiivis englanninkielinen kuvaus tekoälyhakuja varten
 - `sitemap.xml`: päivämäärä
 
-Yrityksen perustiedot (osoite, koordinaatit, puhelin, somelinkit) ovat `tools/seo.mjs`:n alussa.
+Yrityksen perustiedot (osoite, koordinaatit, sähköposti, somelinkit) ovat `tools/seo.mjs`:n alussa.
 
 Kieliversiot: suomi on osoitteessa `/` ja englanti osoitteessa `/?lang=en` (hreflang-merkinnät `index.html`:n alussa). Kieli valitaan osoitteen tai käyttäjän oman valinnan mukaan, ei selaimen kielestä, jotta Google näkee kummankin version omassa osoitteessaan.
 
